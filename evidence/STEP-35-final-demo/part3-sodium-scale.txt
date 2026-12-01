@@ -1,0 +1,5 @@
+component=Sodium Sulphate
+scale=
+SCALE SELECTED
+32 kg floor
+automatic · floor

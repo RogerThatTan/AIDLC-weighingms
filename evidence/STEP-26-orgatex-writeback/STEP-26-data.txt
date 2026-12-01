@@ -1,0 +1,4 @@
+﻿STEP-26-data.png
+Stored consumption: GET /api/batches/B-24187/consumption
+JSON: STEP-26-data.json (idempotent single record)
+Date: 2026-10-29 16:40:38

@@ -1,0 +1,18 @@
+﻿BOLT-004 COMPLETE + BOLT-005 Model
+
+004 APPROVE TESTS — 56/56 — COMPLETE
+Enables 005-weighing-station (DDD)
+
+005 Model checkpoint (docs only)
+Stories: 007 write-back · 008 ticket · 009 FR-20
+Workbook: STEP 26 + STEP 27
+Ports: OrgaTexPort.postConsumption
+       PrinterPort.printTicket
+Gate: complete only when 5/5 completed
+Default order proposal: complete then print (A)
+
+Artifact: ddd-01-domain-model.md
+
+Reply APPROVE MODEL to proceed to Design.
+
+Date: 2026-10-29 16:19:19

@@ -1,0 +1,28 @@
+﻿BOLT-004-test.png — Test checkpoint
+
+Bolt: 004-weighing-station (DDD)
+Stage: Test — suite complete, awaiting approval
+
+COMMAND: npm test
+RESULT:  56/56 passed (~1.5s)
+  policies.test.ts     8  (STEP 22/24)
+  session.test.ts      2  (STEP 23)
+  sessions.api.test.ts 7  (STEP 24/25 + FR-19)
+  prior bolts         39
+
+COVERED
+  Yellow RGB 93.4-94.6 confirm flags
+  Progression + completed lock
+  Option B compensation disabled
+  TareGuard near-zero (409)
+  Confirm persist weighingResult+operator
+  Session JSON reload mid-batch
+  Quit leaves unconfirmed
+
+Artifacts:
+  ddd-03-test-report.md
+  evidence/STEP-22-tolerance/STEP-22-tolerance-tests.txt
+
+Reply APPROVE TESTS to complete bolt 004.
+
+Date: 2026-10-29 16:17:10

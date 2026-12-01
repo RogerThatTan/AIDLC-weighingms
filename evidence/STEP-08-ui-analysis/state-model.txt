@@ -1,0 +1,21 @@
+﻿STEP-08 state-model.png
+Source: docs/customize-weighing-station.html JS
+
+SCREEN: queue | weigh | done
+
+COMPONENT: done | active | pending
+  done locked (select ignored)
+  OK confirm -> done + actual; next pending or -> done screen
+
+WEIGHT ZONE (zone()):
+  over  : v > target+tol     surplus on, OK disabled
+  ok    : v >= target-tol    OK enabled (within range)
+  near  : v >= 0.9*target    visual only (still not confirmable alone)
+  under : else               dispense remaining
+
+TRANSITIONS (weigh):
+  reset/retare/quit -> now=0
+  sim-ok  -> land target+0.4*tol
+  sim-over-> land target+4.8*tol
+  OK      -> advance / S3
+  override-> status text only (no OOT confirm)

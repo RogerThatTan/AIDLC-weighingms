@@ -1,0 +1,20 @@
+﻿STEP-10-units.png — Unit Decomposition
+Intent: 001-assisted-dyestuff-weighing-station
+Capability-oriented (NOT one unit per screen)
+
+001-orgatex-integration     Simple  FR-01,03,17
+002-scale-integration       Simple  FR-07,08,09
+003-station-peripherals     Simple  FR-04,18  (scanner+printer)
+004-weighing-station        DDD     FR-02,05,06,10-16,19-22
+005-weighingms-ui           Simple  HMI (depends on 001-004)
+
+Batch/Recipe mgmt folded into 001+004
+Weighing Station = domain capability (> screen)
+Integrations separated: OrgaTEX / Scale / Peripherals
+
+Artifacts:
+ memory-bank/.../units.md
+ memory-bank/.../units/*/unit-brief.md
+
+CHECKPOINT 3 — reply APPROVE UNITS
+Stories NOT started.

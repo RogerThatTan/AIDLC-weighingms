@@ -1,0 +1,135 @@
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+.prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--hmi-line);
+  background: var(--hmi-panel);
+  border-radius: 3px;
+}
+
+.big {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.sm {
+  font-size: 0.85rem;
+  color: var(--hmi-muted);
+}
+
+.sm code {
+  font-family: var(--mono);
+  font-size: 0.8em;
+}
+
+.operator {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 20rem;
+  font-size: 0.8rem;
+  color: var(--hmi-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.operator input {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--hmi-line);
+  background: var(--hmi-panel-2);
+  color: var(--hmi-ink);
+  border-radius: 3px;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--hmi-line);
+  border-radius: 3px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.table th,
+.table td {
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hmi-line);
+}
+
+.table th {
+  color: var(--hmi-muted);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--hmi-panel);
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--steel) 10%, transparent);
+}
+
+.sel {
+  background: color-mix(in srgb, var(--steel) 22%, transparent) !important;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 2px;
+  background: var(--hmi-panel-2);
+  border: 1px solid var(--hmi-line);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.error {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--over);
+  background: color-mix(in srgb, var(--over) 15%, transparent);
+  color: var(--hmi-ink);
+  border-radius: 3px;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.primary {
+  border: none;
+  background: var(--ok);
+  color: #0a120e;
+  font-weight: 700;
+  padding: 0.7rem 1.1rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

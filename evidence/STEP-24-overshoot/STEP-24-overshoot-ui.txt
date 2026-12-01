@@ -1,0 +1,5 @@
+﻿STEP-24-overshoot-ui.png
+Option B UI: overweight → COMPENSATION DISABLED panel
+Confirm disabled; surplus vs max shown; no recalc copy
+Matches ADR-001 Option B + weigh messages[]
+Date: 2026-10-29 16:40:38

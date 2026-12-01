@@ -1,0 +1,6 @@
+﻿STEP-19-test.png
+npm test includes:
+  src/ui/noHardcodedData.test.ts
+  src/ui/confirmGate.test.ts
+Full suite: 66/66 after bolt 006 Implement
+Date: 2026-10-29 16:40:38

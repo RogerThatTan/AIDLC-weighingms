@@ -1,0 +1,18 @@
+﻿STEP 33 — Final Human Validation (gate)
+
+Do not ask “Did the AI finish?”
+Ask: “Did we build the product we intended to build?”
+
+Validate against:
+1. Product Brief — docs/brief.md
+2. UI/UX — docs/customize-weighing-station.html vs http://localhost:5173 (npm run dev)
+3. Requirements — memory-bank/.../requirements.md
+4. Acceptance Criteria — stories + bolt test reports
+5. Tests — npm test (66/66) + npx playwright test (1/1)
+
+Construction complete evidence:
+  evidence/CONSTRUCTION-COMPLETE/CONSTRUCTION-COMPLETE.png
+  memory-bank/intents/.../construction-complete.md
+
+Reply APPROVE FINAL VALIDATION when satisfied
+(or list gaps to fix before STEP 34–35).

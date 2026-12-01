@@ -1,0 +1,26 @@
+﻿BOLT-002-test.png — Test checkpoint
+
+Bolt: 002-scale-integration
+Stage: Test — suite complete, awaiting approval
+
+COMMAND: npm test
+RESULT:  27/27 passed (~1.1s)
+  - batches.api.test.ts          8 (OrgaTEX)
+  - selectScale.test.ts          8
+  - scales.api.test.ts          11
+
+PRE-TEST FIX (not skipped)
+  FR-20: getStatus readable when offline
+  + POST /scales/:id/training-status
+
+COVERED
+  1. Boundaries 2.999 / 3.000 / 3.001 + 94g / 3000g
+  2. Simulator rise/below/within/over — precision + floor
+  3. Weight unit explicit (g / kg)
+  4. Offline/fault → 503 + status reflects
+  5. precisionMaxKg from scale-config.json
+
+Artifact: test-walkthrough.md
+Reply APPROVE TESTS to complete this bolt.
+
+Date: 2026-10-29 15:47:27

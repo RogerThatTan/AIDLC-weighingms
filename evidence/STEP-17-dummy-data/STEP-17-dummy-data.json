@@ -1,0 +1,97 @@
+﻿{
+  "step": "STEP-17",
+  "description": "Training seed for Dummy OrgaTEX (from data/orgatex-seed.json)",
+  "batch": {
+    "id": "B-24187",
+    "order": "SO-9931",
+    "machine": "JET-04",
+    "fabric": "100% CTN knit",
+    "lotWeightKg": 480,
+    "shade": "Teal 4C",
+    "componentCount": 5,
+    "status": "WEIGHING",
+    "recipeId": "RCP-TEAL-4C"
+  },
+  "recipe": {
+    "batchId": "B-24187",
+    "recipeId": "RCP-TEAL-4C",
+    "shade": "Teal 4C",
+    "components": [
+      {
+        "order": 1,
+        "name": "Remazol Brill. Blue RSPL",
+        "code": "DYE-1180",
+        "target": 1240,
+        "unit": "g",
+        "tolerance": 6,
+        "min": 1234,
+        "max": 1246,
+        "lot": "2026-0341",
+        "container": "C-09",
+        "tare": 214,
+        "scaleHint": "3 kg precision"
+      },
+      {
+        "order": 2,
+        "name": "Remazol Red RB",
+        "code": "DYE-2204",
+        "target": 386,
+        "unit": "g",
+        "tolerance": 2,
+        "min": 384,
+        "max": 388,
+        "lot": "2026-0298",
+        "container": "C-11",
+        "tare": 214,
+        "scaleHint": "3 kg precision"
+      },
+      {
+        "order": 3,
+        "name": "Remazol Yellow RGB",
+        "code": "DYE-4471",
+        "target": 94,
+        "unit": "g",
+        "tolerance": 0.5,
+        "min": 93.5,
+        "max": 94.5,
+        "lot": "2026-0387",
+        "container": "C-12",
+        "tare": 214,
+        "scaleHint": "3 kg precision"
+      },
+      {
+        "order": 4,
+        "name": "Sodium Sulphate",
+        "code": "AUX-0101",
+        "target": 24,
+        "unit": "kg",
+        "tolerance": 0.12,
+        "min": 23.88,
+        "max": 24.12,
+        "lot": "2026-0112",
+        "container": "D-03",
+        "tare": 1.85,
+        "scaleHint": "32 kg floor"
+      },
+      {
+        "order": 5,
+        "name": "Soda Ash",
+        "code": "AUX-0107",
+        "target": 9.6,
+        "unit": "kg",
+        "tolerance": 0.048,
+        "min": 9.552,
+        "max": 9.648,
+        "lot": "2026-0155",
+        "container": "D-05",
+        "tare": 1.85,
+        "scaleHint": "32 kg floor"
+      }
+    ]
+  },
+  "queueAlsoIncludes": ["B-24188", "B-24190", "B-24191"],
+  "unitsAndScales": {
+    "dyes": "grams on 3 kg precision",
+    "auxiliaries": "kg on 32 kg floor"
+  }
+}

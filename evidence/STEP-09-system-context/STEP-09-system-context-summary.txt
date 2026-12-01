@@ -1,0 +1,26 @@
+﻿STEP 9 — System Context
+Evidence: STEP-09-system-context
+
+Intent: 001-assisted-dyestuff-weighing-station
+Artifact: memory-bank/intents/.../system-context.md
+Evidence copy: evidence/STEP-09-system-context/STEP-09-system-context.md
+
+HUMAN ACTORS: Operator, Supervisor
+SYSTEMS: WeighingMS (this product), OrgaTEX (MES owner)
+DEVICES: Scale, Scanner, Printer
+TRAINING: Dummy OrgaTEX / Scale / Scanner / Printer APIs
+
+OWNERSHIP: OrgaTEX=queue/recipe/consumption accept;
+WeighingMS=HMI, confirm gate, local weighing JSON records
+
+INBOUND: queue/recipe, live weight, scans, operator actions
+OUTBOUND: consumption POST, tickets, local persisted records
+
+FAILURE BOUNDARIES: OrgaTEX/scale/scanner/printer/domain
+(safe visible errors; no false success)
+
+Dummy != real contracts. Units NOT started.
+
+VALIDATION: reply APPROVE SYSTEM CONTEXT
+
+Date: 2026-10-29 14:45:17

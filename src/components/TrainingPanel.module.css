@@ -1,0 +1,76 @@
+.panel {
+  border-top: 1px dashed var(--hmi-line);
+  background: #0e1319;
+  padding: 0.55rem 0.75rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--hmi-dim);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--hmi-ink);
+  min-width: 7.5rem;
+}
+
+.where {
+  font-size: 0.68rem;
+  color: var(--hmi-dim);
+  margin-right: 0.35rem;
+}
+
+.row button {
+  background: var(--hmi-panel-2);
+  border: 1px solid var(--hmi-line);
+  color: var(--hmi-ink);
+  padding: 0.28rem 0.5rem;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.72rem;
+}
+
+.row button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.orgatex {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--hmi-muted);
+}
+
+.orgatex code {
+  font-family: var(--mono);
+  color: var(--warn);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--steel);
+  font-family: var(--mono);
+}

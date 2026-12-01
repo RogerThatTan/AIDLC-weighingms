@@ -1,0 +1,22 @@
+﻿STEP-08 ai-analysis.png
+Functional prototype extraction (no redesign, no code)
+
+DATA REQUIRED vs PROTOTYPE:
+Queue/recipe/operator/ticket mostly hard-coded HTML/JS.
+Live weight = timer simulation (not scale API).
+Surplus table = static proposal (not computed).
+
+JS BUSINESS RULES TO PORT CAREFULLY:
+Confirm only in ok zone; absolute +/- tol; g=1dp kg=3dp;
+auto-advance pending; lock done; scale label on component;
+simulators for in-range vs overshoot.
+
+ASSUMPTIONS: continuous weight; surplus=recalc remainder;
+one component at a time; OrgaTEX owns queue; English HMI.
+
+CANNOT ANSWER: real OrgaTEX contracts, scale protocols,
+FCI boundary rule, compensation meaning, OOT exception,
+lot/container methods, offline sync, printer spec, failures.
+
+Artifact: memory-bank/intents/.../ui-analysis.md
+Map: S1->FR01/02  S2->FR03-15  S3->FR16-18,21

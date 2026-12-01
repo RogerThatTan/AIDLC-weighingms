@@ -1,0 +1,12 @@
+STEP-22-tolerance-tests.txt
+Source: npm test → server/weighing/domain/policies.test.ts
+Yellow RGB band from recipe data: min=93.5 target=94.0 max=94.5 unit=g
+
+93.4 g → underweight → confirm=false
+93.5 g → within_range → confirm=true
+94.0 g → within_range → confirm=true
+94.5 g → within_range → confirm=true
+94.6 g → overweight → confirm=false
+
+Also covered in sessions.api.test.ts after advancing to Yellow RGB via simulator modes.
+Full suite: 56/56 passed (2026-10-29).

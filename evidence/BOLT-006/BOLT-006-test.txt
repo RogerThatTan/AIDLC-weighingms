@@ -1,0 +1,27 @@
+﻿BOLT-006-test.png — Test checkpoint
+
+Bolt: 006-weighingms-ui
+Implement APPROVED → Test complete
+
+RESULTS
+  npm test          66/66 passed
+  playwright e2e     1/1 passed
+  (B-24187 Select→Weigh×5→CONFIRMED→print)
+
+TRAINING CONTROLS IN UI
+  1) Footer: Training controls (DEV / VITE_TRAINING)
+     data-testid=training-panel
+     - Weight simulator: Below / Within / Over
+     - Fault injection: Scale / Printer / Scanner
+       FAULT and READY buttons
+     - OrgaTEX: batch B-FAIL-WRITEBACK or
+       ORGATEX_FORCE_WRITEBACK_FAILURE=true
+  2) Weigh screen: Lab simulator (training)
+     data-testid=lab-sim (same Below/Within/Over)
+
+Artifact: test-walkthrough.md
+Evidence: BOLT-006-test.png
+
+Reply APPROVE TESTS to complete bolt 006.
+
+Date: 2026-10-29 16:52:03

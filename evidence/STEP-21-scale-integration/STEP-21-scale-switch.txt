@@ -1,0 +1,5 @@
+﻿STEP-21-scale-switch.png
+Scale badge from POST /api/sessions/:id/select-scale
+Label/class from API (precision vs floor) — not UI hard-code
+Advances with component target+unit after each confirm
+Date: 2026-10-29 16:40:38

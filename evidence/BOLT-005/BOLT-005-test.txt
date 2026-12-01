@@ -1,0 +1,28 @@
+﻿BOLT-005-test.png — Test checkpoint
+
+Bolt: 005-weighing-station (DDD)
+Stage: Test — suite complete, awaiting approval
+
+COMMAND: npm test
+RESULT:  63/63 passed (~1.9s)
+  summary.test.ts           2
+  completion.api.test.ts    5  (STEP 26/27 + FR-20)
+  prior weighing           17
+  bolts 001-003            39
+
+COVERED
+  incomplete → BATCH_INCOMPLETE
+  5/5 complete → OrgaTEX CONFIRMED + summary
+  idempotent WB → 1 consumption
+  summary survives JSON reload
+  print blocked until WB; ticket + idempotent print
+  WB fail / print fail recovery (FR-20)
+
+Artifacts:
+  ddd-03-test-report.md
+  evidence/STEP-27-ticket/STEP-27-ticket-test.txt
+  evidence/STEP-26-orgatex-writeback/STEP-26-*.json (Implement)
+
+Reply APPROVE TESTS to complete bolt 005.
+
+Date: 2026-10-29 16:32:50

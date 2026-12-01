@@ -1,0 +1,21 @@
+﻿STEP-11-stories.png
+Units APPROVED + FR-18/FR-08 clarifications recorded.
+
+Stories created: 25
+001-orgatex-integration     3
+002-scale-integration       5
+003-station-peripherals     3
+004-weighing-station        9
+005-weighingms-ui           5
+
+Clarifications:
+- FR-18: 004 assembles ticket payload; 003 prints only (no 003->004 dep)
+- FR-08: rule+threshold in 002; target+unit inputs from caller (004)
+
+Index: memory-bank/story-index.md
+Stories under units/*/stories/
+
+Covers complete UI/UX S1-S3 + Dummy APIs.
+Bolt Plan NOT started.
+
+Date: 2026-10-29 14:55:50

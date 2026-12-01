@@ -1,0 +1,29 @@
+﻿STEP 2 — Install specs.md
+Evidence: STEP-02-installation
+
+Node version: v24.15.0
+specs.md version: 0.1.74
+Selected flow: AI-DLC (aidlc)
+Selected tool: Cursor
+
+.specsmd/manifest.yaml:
+flow: aidlc
+version: 0.1.74
+installed_at: '2026-10-29T06:10:06.026Z'
+tools:
+  - cursor
+
+
+.specsmd/aidlc/agents/:
+construction-agent.md
+inception-agent.md
+master-agent.md
+operations-agent.md
+
+.cursor/commands/:
+specsmd-construction-agent.md
+specsmd-inception-agent.md
+specsmd-master-agent.md
+specsmd-operations-agent.md
+
+Date: 2026-10-29 12:10:33

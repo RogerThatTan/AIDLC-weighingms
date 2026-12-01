@@ -1,0 +1,23 @@
+﻿STEP-15-test.png — Test checkpoint
+
+Bolt: 001-orgatex-integration (Simple)
+Stage: Test — suite complete, awaiting approval
+
+COMMAND: npm test (vitest run)
+RESULT:  8/8 passed (838ms)
+
+FILE: server/batches.api.test.ts
+  - queue seed + required batch IDs
+  - unavailable → 503
+  - B-24187 detail + 5-component recipe fields
+  - unknown batch → 404
+  - consumption POST persist + reload
+  - B-FAIL-WRITEBACK → 502
+  - global force write-back → 502
+
+AC: stories 001–003 / FR-01, FR-03, FR-17 ✅
+
+Artifact: test-walkthrough.md
+Reply APPROVE TESTS to complete this bolt.
+
+Date: 2026-10-29 15:23:44

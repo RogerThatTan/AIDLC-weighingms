@@ -1,0 +1,32 @@
+﻿BOLT-004-design.png — Design checkpoint
+
+Bolt: 004-weighing-station (DDD)
+Stage: Design — DONE (Implement NOT started)
+
+MODEL: APPROVED
+OVERSHOOT: Option B recorded (STEP-24)
+
+DESIGN HIGHLIGHTS
+  Hexagonal + Express /api/sessions*
+  Domain: Tolerance, Confirm, Progression,
+          Overshoot(B), TareGuard
+  Tare blocked when actual > max
+  Quit -> component unconfirmed
+  compensationEnabled always false
+  WeighingRecord includes weighingResult
+  Supervisor exception: OUT OF SCOPE
+  Persist: weighing-records.json (+ optional sessions)
+
+APIs (planned)
+  POST/GET /api/sessions
+  POST .../select-scale
+  GET  .../evaluation
+  POST .../tare | confirm | quit-attempt
+
+Artifact: ddd-02-technical-design.md
+STEP-24: evidence/STEP-24-overshoot/STEP-24-overshoot-decision.md
+
+Reply APPROVE DESIGN to continue
+(ADR optional, then Implement).
+
+Date: 2026-10-29 16:08:18

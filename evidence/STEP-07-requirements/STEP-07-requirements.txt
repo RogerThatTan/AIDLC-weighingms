@@ -1,0 +1,26 @@
+﻿STEP 7 — Requirements revision 1 (Checkpoint 2 re-open)
+Evidence: STEP-07-requirements
+
+Intent: 001-assisted-dyestuff-weighing-station
+Status: requirements-draft (NOT approved)
+
+Revision highlights:
+1. FR-08: targetKg <= precisionMaxKg (default 3) => precision;
+   targetKg > 3 => floor; configurable; g/kg normalised;
+   exact 3.000 kg => precision (lab); FCI boundary unresolved
+2. FR-12: min/target/max; states underweight | within_range | overweight
+   FR-14: overweight detect + block confirm
+3. FR-13: persist weighingResult/status
+4. FR-21 completed-batch summary (required/actual/final status)
+   FR-22 review records after refresh
+5. FR-03/FR-15: completed / current / outstanding
+6. Dummy scale simulator: gradual rise, below, in-range, over-range
+   appropriate to selected scale
+7. Unresolved: authorised exception for out-of-tolerance record
+
+FR count: FR-01..FR-22
+System Context: NOT started
+
+CHECKPOINT 2 — reply APPROVE REQUIREMENTS when satisfied.
+
+Date: 2026-10-29 14:34:23

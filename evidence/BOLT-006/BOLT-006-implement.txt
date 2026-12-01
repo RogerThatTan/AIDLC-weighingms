@@ -1,0 +1,19 @@
+﻿BOLT-006-implement.png — Implement checkpoint
+
+Bolt: 006-weighingms-ui (Simple)
+Plan APPROVED with 6 notes → Implement done
+
+Shipped: S1 Select · S2 Weigh · S3 Confirm&print
+  Zustand store, 400ms poll, CSS Modules HMI
+  Override disabled; Option B panel; FR-20 banners
+  Ordering A complete → WB → print
+
+npm test 66/66 · npm run build OK
+
+HUMAN MUST CREATE:
+  evidence/STEP-23-component-progression/STEP-23-five-component-demo.mp4
+  (agent cannot record screen video)
+
+Reply APPROVE IMPLEMENT to proceed to Test.
+
+Date: 2026-10-29 16:40:38

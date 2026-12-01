@@ -1,0 +1,16 @@
+﻿STEP-17-api-response.png
+
+GET http://127.0.0.1:3001/api/batches/B-24187
+  id=B-24187 order=SO-9931 machine=JET-04 shade=Teal 4C
+
+GET http://127.0.0.1:3001/api/batches/B-24187/recipe
+  recipeId=RCP-TEAL-4C components=5
+  1. Remazol Brill. Blue RSPL | 1240 g | 3 kg precision | lot 2026-0341
+  2. Remazol Red RB | 386 g | 3 kg precision | lot 2026-0298
+  3. Remazol Yellow RGB | 94 g | 3 kg precision | lot 2026-0387
+  4. Sodium Sulphate | 24 kg | 32 kg floor | lot 2026-0112
+  5. Soda Ash | 9.6 kg | 32 kg floor | lot 2026-0155
+
+Seed source: data/orgatex-seed.json
+Evidence JSON: evidence/STEP-17-dummy-data/STEP-17-dummy-data.json
+Date: 2026-10-29 15:57:17

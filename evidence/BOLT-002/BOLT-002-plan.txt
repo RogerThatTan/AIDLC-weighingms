@@ -1,0 +1,39 @@
+﻿BOLT-002-plan.png — Checkpoint 5 (Plan)
+
+Bolt: 002-scale-integration (Simple)
+Workbook: STEP 16 Dummy Integration Layer
+Stage: Plan — NOT implementing
+
+PRECHECK (Bolt 001 follow-up)
+  (a) npm run dev + /api proxy automated smoke: MISSING
+      (recorded on bolt 001 post_complete_notes)
+  (b) playwright.config.ts: PRESENT
+
+1. WHAT CHANGES
+   Dummy ScaleAdapter + /api/scales* + select + simulator
+   Config precisionMaxKg (default 3); no OrgaTEX in 002
+
+2. FILES
+   data/scale-config.json
+   server/adapters/scale/*, selectScale service, routes/scales.ts
+   Modify: server/app.ts, config.ts
+
+3. STORIES / REQS
+   001-list … 005-simulator
+   FR-07, FR-08, FR-09 (+ FR-12 training support)
+
+4. APIs
+   GET  /api/scales
+   GET  /api/scales/:id/status
+   GET  /api/scales/:id/weight
+   POST /api/scales/:id/tare
+   POST /api/scales/select
+   POST /api/scales/:id/simulator
+
+5. TESTS
+   Vitest: g/kg boundary, weight/tare, below/in/over
+   Assert no OrgaTEX on select path
+
+Reply APPROVE PLAN to proceed to Implement.
+
+Date: 2026-10-29 15:29:58

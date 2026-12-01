@@ -1,0 +1,5 @@
+component=Remazol Yellow RGB
+scale=
+SCALE SELECTED
+3 kg precision
+automatic · precision

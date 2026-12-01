@@ -1,0 +1,6 @@
+﻿STEP-19-network.png
+Network (training):
+  GET  /api/batches
+  POST /api/sessions { batchId, operator }
+Proxy: Vite /api → Express :3001
+Date: 2026-10-29 16:40:38

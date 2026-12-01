@@ -1,0 +1,252 @@
+
+========================================================================
+STEP 18 — Dummy API tests
+========================================================================
+Base URL: http://127.0.0.1:3001
+Date: 2026-10-29 16:00:32
+Port: 3001 (actual API listen port)
+
+# health
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/health
+RESPONSE:
+{"ok":true,"service":"weighingms-api"}
+HTTP_CODE:200
+
+========================================================================
+OrgaTEX
+========================================================================
+
+# GET /api/batches
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/batches
+RESPONSE:
+{"batches":[{"id":"B-24187","order":"SO-9931","machine":"JET-04","fabric":"100% CTN knit","lotWeightKg":480,"shade":"Teal 4C","componentCount":5,"status":"WEIGHING","recipeId":"RCP-TEAL-4C"},{"id":"B-24188","order":"SO-9931","machine":"JET-07","fabric":"100% CTN knit","lotWeightKg":520,"shade":"Teal 4C","componentCount":5,"status":"QUEUED","recipeId":"RCP-TEAL-4C"},{"id":"B-24190","order":"SO-9944","machine":"JET-02","fabric":"CVC fleece","lotWeightKg":310,"shade":"Navy 12","componentCount":7,"status":"QUEUED","recipeId":"RCP-NAVY-12"},{"id":"B-24191","order":"SO-9947","machine":"WINCH-01","fabric":"Viscose jersey","lotWeightKg":190,"shade":"Rose 08","componentCount":4,"status":"QUEUED","recipeId":"RCP-ROSE-08"},{"id":"B-FAIL-WRITEBACK","order":"SO-TRAIN","machine":"JET-99","fabric":"Training fabric","lotWeightKg":100,"shade":"Force Fail","componentCount":1,"status":"QUEUED","recipeId":"RCP-FAIL"}]}
+HTTP_CODE:200
+
+# GET /api/batches/B-24187
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/batches/B-24187
+RESPONSE:
+{"batch":{"id":"B-24187","order":"SO-9931","machine":"JET-04","fabric":"100% CTN knit","lotWeightKg":480,"shade":"Teal 4C","componentCount":5,"status":"WEIGHING","recipeId":"RCP-TEAL-4C"}}
+HTTP_CODE:200
+
+# GET /api/batches/B-24187/recipe
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/batches/B-24187/recipe
+RESPONSE:
+{"recipe":{"batchId":"B-24187","recipeId":"RCP-TEAL-4C","shade":"Teal 4C","components":[{"id":"DYE-4471-B","order":1,"name":"Remazol Brill. Blue RSPL","code":"DYE-1180","target":1240,"unit":"g","tolerance":6,"min":1234,"max":1246,"lot":"2026-0341","container":"C-09","tare":214,"scaleHint":"3 kg precision"},{"id":"DYE-2204-R","order":2,"name":"Remazol Red RB","code":"DYE-2204","target":386,"unit":"g","tolerance":2,"min":384,"max":388,"lot":"2026-0298","container":"C-11","tare":214,"scaleHint":"3 kg precision"},{"id":"DYE-4471-Y","order":3,"name":"Remazol Yellow RGB","code":"DYE-4471","target":94,"unit":"g","tolerance":0.5,"min":93.5,"max":94.5,"lot":"2026-0387","container":"C-12","tare":214,"scaleHint":"3 kg precision"},{"id":"AUX-0101","order":4,"name":"Sodium Sulphate","code":"AUX-0101","target":24,"unit":"kg","tolerance":0.12,"min":23.88,"max":24.12,"lot":"2026-0112","container":"D-03","tare":1.85,"scaleHint":"32 kg floor"},{"id":"AUX-0107","order":5,"name":"Soda Ash","code":"AUX-0107","target":9.6,"unit":"kg","tolerance":0.048,"min":9.552,"max":9.648,"lot":"2026-0155","container":"D-05","tare":1.85,"scaleHint":"32 kg floor"}]}}
+HTTP_CODE:200
+
+# POST /api/batches/B-24187/consumption (success)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/batches/B-24187/consumption -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-consumption.json
+RESPONSE:
+{"ok":true,"consumption":{"batchId":"B-24187","operator":"STEP-18","components":[{"componentId":"DYE-4471-Y","code":"DYE-4471","name":"Remazol Yellow RGB","actualWeight":94.1,"unit":"g","lot":"2026-0387","container":"C-12","tare":214,"weighingResult":"within_range"}],"id":"f423c3fe-4b7d-4294-a5a1-55dd62cdaa91","writtenAt":"2026-10-29T10:00:33.105Z"}}
+HTTP_CODE:200
+
+# POST /api/batches/B-FAIL-WRITEBACK/consumption (forced failure)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/batches/B-FAIL-WRITEBACK/consumption -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-consumption.json
+RESPONSE:
+{"error":"ORGATEX_WRITEBACK_FAILED","message":"Dummy OrgaTEX write-back failed for batch B-FAIL-WRITEBACK (training failure)"}
+HTTP_CODE:502
+
+# GET /api/batches/NO-SUCH-BATCH (404)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/batches/NO-SUCH-BATCH
+RESPONSE:
+{"error":"ORGATEX_NOT_FOUND","message":"Batch not found: NO-SUCH-BATCH"}
+HTTP_CODE:404
+
+========================================================================
+Scale
+========================================================================
+
+# GET /api/scales
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales
+RESPONSE:
+{"scales":[{"id":"precision","label":"3 kg precision","class":"precision","capacityKg":3,"displayUnit":"g","status":"READY"},{"id":"floor","label":"32 kg floor","class":"floor","capacityKg":32,"displayUnit":"kg","status":"READY"}],"precisionMaxKg":3}
+HTTP_CODE:200
+
+# GET /api/scales/precision/status
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/precision/status
+RESPONSE:
+{"scale":{"id":"precision","label":"3 kg precision","class":"precision","capacityKg":3,"displayUnit":"g","status":"READY"}}
+HTTP_CODE:200
+
+# GET /api/scales/precision/weight
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/precision/weight
+RESPONSE:
+{"weight":{"scaleId":"precision","net":0,"unit":"g","stable":true,"timestamp":"2026-10-29T10:00:33.239Z"}}
+HTTP_CODE:200
+
+# POST /api/scales/precision/tare
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/scales/precision/tare
+RESPONSE:
+{"ok":true,"scaleId":"precision","net":0,"unit":"g"}
+HTTP_CODE:200
+
+# GET /api/scales/precision/weight (after tare)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/precision/weight
+RESPONSE:
+{"weight":{"scaleId":"precision","net":0,"unit":"g","stable":true,"timestamp":"2026-10-29T10:00:33.281Z"}}
+HTTP_CODE:200
+
+# GET /api/scales/floor/status
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/floor/status
+RESPONSE:
+{"scale":{"id":"floor","label":"32 kg floor","class":"floor","capacityKg":32,"displayUnit":"kg","status":"READY"}}
+HTTP_CODE:200
+
+# GET /api/scales/floor/weight
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/floor/weight
+RESPONSE:
+{"weight":{"scaleId":"floor","net":0,"unit":"kg","stable":true,"timestamp":"2026-10-29T10:00:33.331Z"}}
+HTTP_CODE:200
+
+# POST /api/scales/floor/tare
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/scales/floor/tare
+RESPONSE:
+{"ok":true,"scaleId":"floor","net":0,"unit":"kg"}
+HTTP_CODE:200
+
+# GET /api/scales/floor/weight (after tare)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/floor/weight
+RESPONSE:
+{"weight":{"scaleId":"floor","net":0,"unit":"kg","stable":true,"timestamp":"2026-10-29T10:00:33.372Z"}}
+HTTP_CODE:200
+
+========================================================================
+Scanner
+========================================================================
+
+# POST /api/scanner/verify (match)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/scanner/verify -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-scan-match.json
+RESPONSE:
+{"ok":true,"kind":"material","expectedCode":"DYE-4471","scannedCode":"DYE-4471","matched":true}
+HTTP_CODE:200
+
+# POST /api/scanner/verify (mismatch)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/scanner/verify -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-scan-mismatch.json
+RESPONSE:
+{"error":"SCANNER_MISMATCH","message":"material scan mismatch: expected DYE-4471, got WRONG"}
+HTTP_CODE:409
+
+========================================================================
+Printer / tickets
+========================================================================
+
+# POST /api/tickets (valid fixture)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/tickets -H Content-Type: application/json --data-binary @C:\Users\BS01393\Desktop\weighingms\data\ticket-fixture.json
+RESPONSE:
+{"ok":true,"ticketId":"f36ec28b-e48f-44bb-a7c5-22b05a1100d0","printStatus":"printed","printedAt":"2026-10-29T10:00:33.458Z","preview":{"title":"FCI DYEING — WEIGHING TICKET","lines":["BATCH   B-24187","ORDER   SO-9931","MACHINE JET-04","SHADE   Teal 4C","DATE    2026-08-04T07:48:00","OPER.   R. Karim","---","COMPONENT          TGT      ACT","DYE-1180 Remazol Brill. Blue RSPL  1240  1241.5 g","DYE-2204 Remazol Red RB  386  385.4 g","DYE-4471 Remazol Yellow RGB  94  94.2 g","AUX-0101 Sodium Sulphate  24  23.98 kg","AUX-0107 Soda Ash  9.6  9.621 kg","---","ALL WITHIN TOLERANCE","---","B-24187"],"barcode":"B-24187"},"ticket":{"id":"f36ec28b-e48f-44bb-a7c5-22b05a1100d0","printStatus":"printed","printedAt":"2026-10-29T10:00:33.458Z","payload":{"batchId":"B-24187","order":"SO-9931","machine":"JET-04","shade":"Teal 4C","date":"2026-08-04T07:48:00","operator":"R. Karim","barcode":"B-24187","components":[{"code":"DYE-1180","name":"Remazol Brill. Blue RSPL","target":1240,"actual":1241.5,"unit":"g"},{"code":"DYE-2204","name":"Remazol Red RB","target":386,"actual":385.4,"unit":"g"},{"code":"DYE-4471","name":"Remazol Yellow RGB","target":94,"actual":94.2,"unit":"g"},{"code":"AUX-0101","name":"Sodium Sulphate","target":24,"actual":23.98,"unit":"kg"},{"code":"AUX-0107","name":"Soda Ash","target":9.6,"actual":9.621,"unit":"kg"}],"allWithinTolerance":true},"preview":{"title":"FCI DYEING — WEIGHING TICKET","lines":["BATCH   B-24187","ORDER   SO-9931","MACHINE JET-04","SHADE   Teal 4C","DATE    2026-08-04T07:48:00","OPER.   R. Karim","---","COMPONENT          TGT      ACT","DYE-1180 Remazol Brill. Blue RSPL  1240  1241.5 g","DYE-2204 Remazol Red RB  386  385.4 g","DYE-4471 Remazol Yellow RGB  94  94.2 g","AUX-0101 Sodium Sulphate  24  23.98 kg","AUX-0107 Soda Ash  9.6  9.621 kg","---","ALL WITHIN TOLERANCE","---","B-24187"],"barcode":"B-24187"}}}
+HTTP_CODE:200
+
+# POST /api/tickets (invalid payload)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/tickets -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-ticket-bad.json
+RESPONSE:
+{"error":"TICKET_VALIDATION","message":"Ticket field \"order\" is required"}
+HTTP_CODE:400
+
+# POST /api/printer/training-status UNAVAILABLE
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/printer/training-status -H Content-Type: application/json -d {"status":"UNAVAILABLE"}
+RESPONSE:
+{"error":"INTERNAL_ERROR","message":"Expected property name or '}' in JSON at position 1 (line 1 column 2)"}
+HTTP_CODE:500
+
+# POST /api/tickets (forced printer failure)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/tickets -H Content-Type: application/json --data-binary @C:\Users\BS01393\Desktop\weighingms\data\ticket-fixture.json
+RESPONSE:
+{"ok":true,"ticketId":"43ca32de-7248-4b0f-9e96-9bbb7b1a3868","printStatus":"printed","printedAt":"2026-10-29T10:00:33.526Z","preview":{"title":"FCI DYEING — WEIGHING TICKET","lines":["BATCH   B-24187","ORDER   SO-9931","MACHINE JET-04","SHADE   Teal 4C","DATE    2026-08-04T07:48:00","OPER.   R. Karim","---","COMPONENT          TGT      ACT","DYE-1180 Remazol Brill. Blue RSPL  1240  1241.5 g","DYE-2204 Remazol Red RB  386  385.4 g","DYE-4471 Remazol Yellow RGB  94  94.2 g","AUX-0101 Sodium Sulphate  24  23.98 kg","AUX-0107 Soda Ash  9.6  9.621 kg","---","ALL WITHIN TOLERANCE","---","B-24187"],"barcode":"B-24187"},"ticket":{"id":"43ca32de-7248-4b0f-9e96-9bbb7b1a3868","printStatus":"printed","printedAt":"2026-10-29T10:00:33.526Z","payload":{"batchId":"B-24187","order":"SO-9931","machine":"JET-04","shade":"Teal 4C","date":"2026-08-04T07:48:00","operator":"R. Karim","barcode":"B-24187","components":[{"code":"DYE-1180","name":"Remazol Brill. Blue RSPL","target":1240,"actual":1241.5,"unit":"g"},{"code":"DYE-2204","name":"Remazol Red RB","target":386,"actual":385.4,"unit":"g"},{"code":"DYE-4471","name":"Remazol Yellow RGB","target":94,"actual":94.2,"unit":"g"},{"code":"AUX-0101","name":"Sodium Sulphate","target":24,"actual":23.98,"unit":"kg"},{"code":"AUX-0107","name":"Soda Ash","target":9.6,"actual":9.621,"unit":"kg"}],"allWithinTolerance":true},"preview":{"title":"FCI DYEING — WEIGHING TICKET","lines":["BATCH   B-24187","ORDER   SO-9931","MACHINE JET-04","SHADE   Teal 4C","DATE    2026-08-04T07:48:00","OPER.   R. Karim","---","COMPONENT          TGT      ACT","DYE-1180 Remazol Brill. Blue RSPL  1240  1241.5 g","DYE-2204 Remazol Red RB  386  385.4 g","DYE-4471 Remazol Yellow RGB  94  94.2 g","AUX-0101 Sodium Sulphate  24  23.98 kg","AUX-0107 Soda Ash  9.6  9.621 kg","---","ALL WITHIN TOLERANCE","---","B-24187"],"barcode":"B-24187"}}}
+HTTP_CODE:200
+
+# POST /api/printer/training-status READY (restore)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/printer/training-status -H Content-Type: application/json -d {"status":"READY"}
+RESPONSE:
+{"error":"INTERNAL_ERROR","message":"Expected property name or '}' in JSON at position 1 (line 1 column 2)"}
+HTTP_CODE:500
+
+========================================================================
+Observed HTTP codes (from responses above)
+========================================================================
+Expect: batches/detail/recipe 200; consumption 200; writeback fail 502; unknown 404
+Expect: scales/status/weight/tare 200 (precision + floor)
+Expect: scanner match 200; mismatch 409
+Expect: ticket valid 200; invalid 400; printer down 503
+
+STEP 18 complete. Do NOT start STEP 19 / UI.
+Next after confirmation: Bolt 004-weighing-station (DDD) -> 005 -> 006.
+
+========================================================================
+Printer failure path (re-run; JSON via --data-binary file)
+========================================================================
+
+# POST /api/printer/training-status UNAVAILABLE
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/printer/training-status -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-printer-unavail.json
+RESPONSE:
+{"printer":{"id":"printer-1","label":"Dummy ticket printer","status":"UNAVAILABLE"}}
+HTTP_CODE:200
+
+# POST /api/tickets (forced printer failure)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/tickets -H Content-Type: application/json --data-binary @
+========================================================================
+Printer failure path (re-run; JSON via --data-binary file)
+========================================================================
+
+# POST /api/printer/training-status UNAVAILABLE
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/printer/training-status -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-printer-unavail.json
+RESPONSE:
+{"printer":{"id":"printer-1","label":"Dummy ticket printer","status":"UNAVAILABLE"}}
+HTTP_CODE:200
+
+RESPONSE:
+curl.exe : curl: option --data-binary: error encountered when reading a file
+At line:18 char:10
++   $raw = & curl.exe -s -w "`nHTTP_CODE:%{http_code}" @a 2>&1 | Out-St ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (curl: option --... reading a file:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+curl: try 'curl --help' for more information
+
+# POST /api/printer/training-status READY (restore)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/printer/training-status -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-printer-ready.json
+RESPONSE:
+{"printer":{"id":"printer-1","label":"Dummy ticket printer","status":"READY"}}
+HTTP_CODE:200
+
+
+# POST /api/printer/training-status UNAVAILABLE (final)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/printer/training-status -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-printer-unavail.json
+RESPONSE:
+{"printer":{"id":"printer-1","label":"Dummy ticket printer","status":"UNAVAILABLE"}}
+HTTP_CODE:200
+
+# POST /api/tickets (forced printer failure) (final)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/tickets -H Content-Type: application/json --data-binary @C:\Users\BS01393\Desktop\weighingms\data\ticket-fixture.json
+RESPONSE:
+{"error":"PRINTER_UNAVAILABLE","message":"Dummy Printer status is UNAVAILABLE"}
+HTTP_CODE:503
+
+# POST /api/printer/training-status READY (restore final)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/printer/training-status -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-printer-ready.json
+RESPONSE:
+{"printer":{"id":"printer-1","label":"Dummy ticket printer","status":"READY"}}
+HTTP_CODE:200
+
+========================================================================
+RESULTS SUMMARY (authoritative)
+========================================================================
+Port: 3001
+OrgaTEX GET /api/batches ........................ 200
+OrgaTEX GET /api/batches/B-24187 ................ 200
+OrgaTEX GET /api/batches/B-24187/recipe ......... 200
+OrgaTEX POST consumption success ................ 200
+OrgaTEX POST B-FAIL-WRITEBACK ................... 502
+OrgaTEX unknown batch ........................... 404
+Scale GET /api/scales ........................... 200
+Scale precision status/weight/tare .............. 200
+Scale floor status/weight/tare .................. 200
+Scanner verify match ............................ 200
+Scanner verify mismatch ......................... 409
+Tickets valid fixture ........................... 200
+Tickets invalid payload ......................... 400
+Tickets forced printer failure .................. 503
+
+All required STEP-18 checks PASS.
+Do NOT start STEP 19 / UI.
+Next: Bolt 004-weighing-station (DDD) after confirmation.

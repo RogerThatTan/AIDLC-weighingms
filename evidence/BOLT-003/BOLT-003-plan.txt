@@ -1,0 +1,34 @@
+﻿BOLT-003-plan.png — Checkpoint 5 (Plan)
+
+Bolt 002: COMPLETED (APPROVE TESTS)
+Bolt 003: 003-station-peripherals (Simple)
+Workbook: STEP 16
+Stage: Plan — NOT implementing
+
+1. WHAT CHANGES
+   Dummy Scanner verify + Dummy Printer tickets
+   Caller-supplied ticket payload only (no 004)
+
+2. FILES
+   data/ticket-fixture.json
+   server/adapters/scanner/*, printer/*
+   routes scanner + tickets; ticketStore
+   Modify: app.ts, config.ts, .gitignore
+
+3. STORIES / REQS
+   001-verify-material-scan (FR-04)
+   002-print-ticket-from-supplied-payload (FR-18)
+   003-peripheral-failure-responses (FR-20)
+
+4. APIs
+   POST /api/scanner/verify
+   POST /api/tickets
+   (+ training-status helpers)
+
+5. TESTS
+   match/mismatch; fixture print; scanner/printer 503
+   isolation from weighing domain; full suite green
+
+Reply APPROVE PLAN to proceed to Implement.
+
+Date: 2026-10-29 15:49:49

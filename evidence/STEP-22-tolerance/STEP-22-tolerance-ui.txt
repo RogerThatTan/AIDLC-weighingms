@@ -1,0 +1,6 @@
+﻿STEP-22-tolerance-ui.png
+Tolerance UI from evaluation.band + resultState
+Confirm enabled only when confirmEnabled===true (server)
+Yellow RGB band comes from recipe API, not UI constants
+Also: evidence/STEP-22-tolerance/STEP-22-tolerance-tests.txt (domain)
+Date: 2026-10-29 16:40:38

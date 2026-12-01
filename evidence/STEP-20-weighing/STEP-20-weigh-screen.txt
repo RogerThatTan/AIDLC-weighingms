@@ -1,0 +1,8 @@
+﻿STEP-20-weigh-screen.png
+S2 Weigh — live net, remaining, target, min/max band
+Result states underweight/within/overweight
+Rail completed/current/outstanding
+Confirm / Re-tare / Quit; Supervisor override DISABLED
+Poll evaluation every 400ms
+UI: src/screens/WeighScreen.tsx
+Date: 2026-10-29 16:40:38

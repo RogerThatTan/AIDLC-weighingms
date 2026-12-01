@@ -1,0 +1,24 @@
+﻿BOLT-005-design.png — Design checkpoint
+
+Bolt: 005-weighing-station (DDD)
+Model: APPROVED — Ordering A
+  complete → OrgaTEX write-back → print
+
+Design rules locked:
+ 1. writeBack pending/failed → no print; retry WB
+    print failed after WB ok → retry print only
+ 2. Idempotent retries — no duplicate consumption
+    (session flags + idempotencyKey)
+ 3. Summary from records; survives refresh (FR-21/22)
+ 4. Evidence STEP-26-* and STEP-27-* tracked
+
+API (proposed):
+  POST .../complete
+  POST .../writeback   (retry)
+  POST .../print       (after WB succeeded)
+  GET  .../summary
+
+Artifact: ddd-02-technical-design.md
+Next: APPROVE DESIGN → ADR (not Implement)
+
+Date: 2026-10-29 16:21:52

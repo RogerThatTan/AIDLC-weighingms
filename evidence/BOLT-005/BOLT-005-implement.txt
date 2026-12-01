@@ -1,0 +1,25 @@
+﻿BOLT-005-implement.png — Implement checkpoint
+
+Bolt: 005-weighing-station
+ADRs: ACCEPTED → Implement done (docs+code)
+
+Ordering A verified by smoke:
+  incomplete → 409 BATCH_INCOMPLETE
+  print before WB → 409 WRITEBACK_REQUIRED
+  complete → Written to OrgaTEX CONFIRMED
+  idempotent complete → 1 consumption record
+  print → ticketId; retry same ticketId
+  summary 5 lines + orgatexConfirmed
+
+APIs:
+  POST /api/sessions/:id/complete
+  POST /api/sessions/:id/writeback
+  POST /api/sessions/:id/print
+  GET  /api/sessions/:id/summary
+
+Evidence: STEP-26-*.json, STEP-27-*.json
+Regression: npm test 56/56
+
+Reply APPROVE IMPLEMENT to proceed to Test.
+
+Date: 2026-10-29 16:29:52

@@ -1,0 +1,20 @@
+﻿STEP-14-bolt-start.png
+
+Bolt started (STEP 14 only — no plan/implement)
+
+Bolt ID:     001-orgatex-integration
+Unit:        001-orgatex-integration
+Type:        simple-construction-bolt
+Status:      in-progress  (was planned)
+Started:     2026-10-29T09:09:00Z
+Current:     plan (pointer only)
+Completed:   none
+Stages:      Plan ⏳  Implement [ ]  Test [ ]
+Stories:     001-list-batch-queue
+             002-get-batch-and-recipe
+             003-post-consumption-writeback
+Scaffolding: owned by this bolt (not built yet)
+
+Next: STEP 15 Plan stage — await confirmation
+
+Date: 2026-10-29 15:10:01

@@ -1,0 +1,81 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bar {
+  position: relative;
+  height: 18px;
+  background: #0d1117;
+  border: 1px solid var(--hmi-line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--steel);
+  opacity: 0.85;
+  transition: width 120ms linear;
+}
+
+.bar[data-zone='within_range'] .fill {
+  background: var(--ok);
+}
+
+.bar[data-zone='overweight'] .fill {
+  background: var(--over);
+}
+
+.bar[data-zone='underweight'] .fill {
+  background: var(--warn);
+}
+
+.band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--ok) 22%, transparent);
+  border-left: 1px solid var(--ok);
+  border-right: 1px solid var(--ok);
+  pointer-events: none;
+}
+
+.target {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--hmi-ink);
+  transform: translateX(-1px);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--hmi-muted);
+  font-family: var(--mono);
+  gap: 0.5rem;
+}
+
+.status {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--hmi-ink);
+}
+
+.status[data-zone='within_range'] {
+  color: var(--ok);
+}
+
+.status[data-zone='overweight'] {
+  color: var(--over);
+}
+
+.status[data-zone='underweight'] {
+  color: var(--warn);
+}

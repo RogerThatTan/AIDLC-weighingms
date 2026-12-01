@@ -1,0 +1,24 @@
+{
+  "note": "Example weighing confirmation transaction captured from session confirm API (bolt 006 Implement). Fields match FR-13 / server WeighingRecord.",
+  "source": "POST /api/sessions/:sessionId/confirm",
+  "record": {
+    "id": "(uuid from API)",
+    "sessionId": "(uuid)",
+    "batchId": "B-24187",
+    "componentId": "(from recipe)",
+    "code": "DYE-4471",
+    "name": "Remazol Yellow RGB",
+    "actualWeight": 94.2,
+    "unit": "g",
+    "weighingResult": "within_range",
+    "operator": "R. Karim",
+    "lot": "(from recipe)",
+    "container": "(from recipe)",
+    "tare": 214,
+    "scaleId": "precision",
+    "target": 94,
+    "min": 93.5,
+    "max": 94.5,
+    "timestamp": "(ISO-8601 from API)"
+  }
+}

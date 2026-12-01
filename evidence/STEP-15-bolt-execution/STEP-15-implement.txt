@@ -1,0 +1,29 @@
+﻿STEP-15-implement.png — Implement checkpoint
+
+Bolt: 001-orgatex-integration (Simple)
+Stage: Implement — DONE (Test NOT started)
+
+APPROVAL NOTES APPLIED
+  1. Seed: data/orgatex-seed.json (not in routes)
+  2. Recipe: code/target/unit/tolerance/lot/container/tare/order
+     dyes=g, auxiliaries=kg (+ min/max)
+  3. Force write-back fail: ORGATEX_FORCE_WRITEBACK_FAILURE
+     and/or batch B-FAIL-WRITEBACK
+  4. data/consumption.json gitignored (runtime only)
+
+DELIVERED
+  Scaffold: package.json, Vite+TS, Express, concurrently,
+            /api proxy, vitest+playwright configs
+  OrgaTEX: OrgaTexAdapter + Dummy + batches routes + store
+  UI shell: src/App.tsx probes GET /api/batches
+
+SMOKE (manual)
+  GET /api/batches → B-24187… + B-FAIL-WRITEBACK
+  GET .../B-24187/recipe → 5 components
+  POST consumption → 200; B-FAIL-WRITEBACK → 502
+  unknown batch → 404
+
+Artifact: implementation-walkthrough.md
+Reply APPROVE IMPLEMENT to proceed to Test.
+
+Date: 2026-10-29 15:20:54

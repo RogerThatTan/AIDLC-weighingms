@@ -1,0 +1,22 @@
+﻿STEP 7 — CHECKPOINT 2 GATE APPROVED
+Evidence: STEP-07-GATE-APPROVED
+
+Decision: APPROVE REQUIREMENTS
+Intent: 001-assisted-dyestuff-weighing-station
+Revision: checkpoint-2-revision-1
+Approved at: 2026-10-29T08:37:00Z
+
+Confirmed: FR-01..FR-22 + NFR-01..NFR-06
+Key revision items accepted:
+- FR-08 scale rule (lab) + FCI boundary unresolved
+- FR-12 three states + min/target/max
+- FR-13 weighing result/status persisted
+- FR-21 summary + FR-22 review after refresh
+- FR-03/15 completed/current/outstanding
+- Dummy scale simulator behaviours
+- Out-of-tolerance authorised exception unresolved
+
+Status: requirements-approved
+System Context: NOT started
+
+Date: 2026-10-29 14:38:15

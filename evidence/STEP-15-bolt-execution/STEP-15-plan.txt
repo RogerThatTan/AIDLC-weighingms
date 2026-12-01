@@ -1,0 +1,33 @@
+﻿STEP-15-plan.png — Checkpoint 5 (Plan)
+
+Bolt: 001-orgatex-integration (Simple)
+Stage: Plan — artifact ready, NOT implementing
+
+1. WHAT CHANGES
+   Scaffold monorepo + Dummy OrgaTEX APIs/adapter
+   (no full HMI / scale / weigh domain yet)
+
+2. FILES (planned)
+   package.json, vite.config.ts (+ /api proxy),
+   server/ Express + OrgaTexAdapter + routes,
+   vitest + playwright configs, data/consumption.json
+
+3. STORIES / REQS
+   Stories: 001-list-batch-queue, 002-get-batch-and-recipe,
+            003-post-consumption-writeback + scaffolding
+   FR-01, FR-03, FR-17 (+ NFR-01/04/06 partial)
+
+4. APIs
+   GET  /api/batches
+   GET  /api/batches/:id
+   GET  /api/batches/:id/recipe
+   POST /api/batches/:id/consumption
+
+5. TESTS
+   Vitest API + scaffold smoke; Playwright config
+   (full e2e later in bolt 006)
+
+Artifact: .../implementation-plan.md
+Reply APPROVE PLAN to proceed to Implement.
+
+Date: 2026-10-29 15:12:51

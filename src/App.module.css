@@ -1,0 +1,108 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mast {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.brand {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  color: var(--page-muted);
+  font-size: 0.95rem;
+}
+
+.device {
+  background: var(--hmi-bezel);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.screen {
+  background: var(--hmi-bg);
+  color: var(--hmi-ink);
+  border-radius: 4px;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--hmi-line);
+  background: var(--hmi-panel);
+}
+
+.brandmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.n {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.s {
+  font-size: 0.65rem;
+  color: var(--hmi-muted);
+  letter-spacing: 0.12em;
+}
+
+.crumb {
+  font-size: 0.8rem;
+  color: var(--hmi-muted);
+  flex: 1;
+}
+
+.crumb b {
+  color: var(--hmi-ink);
+  font-family: var(--mono);
+}
+
+.op {
+  font-size: 0.8rem;
+  color: var(--hmi-muted);
+}
+
+.op b {
+  color: var(--hmi-ink);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--hmi-line);
+  font-size: 0.75rem;
+  color: var(--hmi-dim);
+}
+
+.tabs span {
+  padding: 0.25rem 0.55rem;
+  border-radius: 2px;
+}
+
+.on {
+  background: var(--hmi-panel-2);
+  color: var(--hmi-ink);
+  font-weight: 650;
+}

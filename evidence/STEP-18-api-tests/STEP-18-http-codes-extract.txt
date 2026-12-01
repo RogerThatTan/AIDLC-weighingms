@@ -1,0 +1,69 @@
+﻿# health
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/health
+HTTP_CODE:200
+# GET /api/batches
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/batches
+HTTP_CODE:200
+# GET /api/batches/B-24187
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/batches/B-24187
+HTTP_CODE:200
+# GET /api/batches/B-24187/recipe
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/batches/B-24187/recipe
+HTTP_CODE:200
+# POST /api/batches/B-24187/consumption (success)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/batches/B-24187/consumption -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-consumption.json
+HTTP_CODE:200
+# POST /api/batches/B-FAIL-WRITEBACK/consumption (forced failure)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/batches/B-FAIL-WRITEBACK/consumption -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-consumption.json
+HTTP_CODE:502
+# GET /api/batches/NO-SUCH-BATCH (404)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/batches/NO-SUCH-BATCH
+HTTP_CODE:404
+# GET /api/scales
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales
+HTTP_CODE:200
+# GET /api/scales/precision/status
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/precision/status
+HTTP_CODE:200
+# GET /api/scales/precision/weight
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/precision/weight
+HTTP_CODE:200
+# POST /api/scales/precision/tare
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/scales/precision/tare
+HTTP_CODE:200
+# GET /api/scales/precision/weight (after tare)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/precision/weight
+HTTP_CODE:200
+# GET /api/scales/floor/status
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/floor/status
+HTTP_CODE:200
+# GET /api/scales/floor/weight
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/floor/weight
+HTTP_CODE:200
+# POST /api/scales/floor/tare
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/scales/floor/tare
+HTTP_CODE:200
+# GET /api/scales/floor/weight (after tare)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:3001/api/scales/floor/weight
+HTTP_CODE:200
+# POST /api/scanner/verify (match)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/scanner/verify -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-scan-match.json
+HTTP_CODE:200
+# POST /api/scanner/verify (mismatch)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/scanner/verify -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-scan-mismatch.json
+HTTP_CODE:409
+# POST /api/tickets (valid fixture)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/tickets -H Content-Type: application/json --data-binary @C:\Users\BS01393\Desktop\weighingms\data\ticket-fixture.json
+HTTP_CODE:200
+# POST /api/tickets (invalid payload)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/tickets -H Content-Type: application/json --data-binary @C:\Users\BS01393\AppData\Local\Temp\step18-ticket-bad.json
+HTTP_CODE:400
+# POST /api/printer/training-status UNAVAILABLE
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/printer/training-status -H Content-Type: application/json -d {"status":"UNAVAILABLE"}
+HTTP_CODE:500
+# POST /api/tickets (forced printer failure)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/tickets -H Content-Type: application/json --data-binary @C:\Users\BS01393\Desktop\weighingms\data\ticket-fixture.json
+HTTP_CODE:200
+# POST /api/printer/training-status READY (restore)
+COMMAND: curl.exe -s -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:3001/api/printer/training-status -H Content-Type: application/json -d {"status":"READY"}
+HTTP_CODE:500

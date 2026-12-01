@@ -1,0 +1,94 @@
+﻿STEP 6 — Intent file evidence
+Path: C:\Users\BS01393\Desktop\weighingms\memory-bank\intents\001-assisted-dyestuff-weighing-station
+
+Directory listing:
+
+Name             Length LastWriteTime        
+----             ------ -------------        
+inception-log.md   2583 10/29/2026 2:05:46 PM
+requirements.md   10880 10/29/2026 2:05:34 PM
+
+
+
+requirements.md (first 80 lines):
+---
+intent: 001-assisted-dyestuff-weighing-station
+phase: inception
+status: draft
+created: 2026-10-29T08:03:00Z
+updated: 2026-10-29T08:03:00Z
+artifact: intent
+validation: pending-human-approval
+---
+
+# Intent: Assisted Dyestuff Weighing Station
+
+> **AI-DLC status**: Intent draft — stop for **CHECKPOINT 1 (Validate the Intent)**.  
+> Detailed Functional/Non-Functional Requirements are **not** elaborated in this step.  
+> Do not begin implementation.
+
+## Intent Overview
+
+WeighingMS is an **Assisted Dyestuff Weighing Station** for FCI’s dyehouse. It guides an operator through recipe-based powder/auxiliary weighing, enforces tolerance at confirmation, records actual consumption with lot and operator traceability, writes consumption back through an integration boundary, and prints a weighing ticket.
+
+**WeighingMS does not replace OrgaTEX.** OrgaTEX remains the upstream/downstream production MES for batch queue, recipes, and consumption ownership. WeighingMS is the station application between OrgaTEX and the operator.
+
+### Business problem
+
+Today weighing is manual and unrecorded (paper recipe, eye-weighing). Shade failures cannot be attributed to weighing error vs recipe error. Out-of-tolerance weighings can reach production without a durable, component-level record.
+
+### Primary user
+
+- **Primary**: Weighing operator (touchscreen HMI at the station)
+- **Secondary**: Dyehouse supervisor (override / exception authority)
+
+### Desired outcome
+
+A demonstrable station application that reproduces the **functional experience** of the supplied UI/UX prototype:
+
+1. Select batch  
+2. Weigh (guided, multi-component, scale-aware, tolerance-gated)  
+3. Confirm & print  
+
+…backed by **Dummy APIs** (not hard-coded UI scenario data) for OrgaTEX, scales, scanner, and printer.
+
+### Success for this Intent (lab / training product)
+
+- Operator can complete training batch **B-24187** through all five recipe components  
+- Live weight obtained by polling Dummy Scale API  
+- Confirm enabled only inside tolerance band from Dummy OrgaTEX/config data  
+- Consumption posted via Dummy OrgaTEX write-back  
+- Ticket generated via Dummy Printer  
+- Weighing records persisted on Express (in-memory + JSON file)
+
+---
+
+## Sources (authoritative for Intent)
+
+| Source | Role |
+|--------|------|
+| `docs/brief.md` | Product Brief / BRD — problem, scope, requirements themes, assumptions, open questions |
+| `docs/customize-weighing-station.html` | Supplied UI/UX prototype — screens, states, training scenario, interaction behaviour |
+| `memory-bank/standards/tech-stack.md` | Approved tech stack |
+| `memory-bank/standards/data-stack.md` | Approved persistence / Dummy data rules |
+| `memory-bank/standards/coding-standards.md` | Coding conventions |
+
+The final application **must reproduce the functional experience** represented by the supplied UI/UX. It must not invent real SETEX/OrgaTEX, scale, scanner, or printer vendor contracts.
+
+---
+
+## Scope
+
+### In scope (this Intent)
+
+- Batch queue display and batch selection (scan or touch)  
+- Recipe load and five-component progression (training scenario aligned to prototype)  
+- Component identification / lot / container / tare capture (as represented in UI + Dummy APIs)  
+- Automatic scale selection driven by **config or Dummy OrgaTEX data** (not UI hard-coding)  
+- Live weight via **simple polling** of Dummy Scale API  
+- Target, remaining, tolerance evaluation; confirm gated on valid weight  
+- Overshoot / surplus handling as an **explicit training rule** (not silent invention of real FCI policy)  
+- Supervisor override path as represented for training  
+- Component completion → batch completion  
+- Dummy OrgaTEX consumption write-back  
+

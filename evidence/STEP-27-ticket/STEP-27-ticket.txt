@@ -1,0 +1,5 @@
+﻿STEP-27-ticket.png
+Ticket preview pane on S3 after POST .../print
+Fields from printer preview (batch/order/machine/shade/components)
+JSON preview: STEP-27-ticket.json
+Date: 2026-10-29 16:40:38

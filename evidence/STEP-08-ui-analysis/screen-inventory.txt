@@ -1,0 +1,18 @@
+﻿STEP-08 screen-inventory.png
+Source: docs/customize-weighing-station.html
+
+PRODUCT SCREENS (inside .device .screen)
+S1  1 · Select batch     #v-queue
+    Scan prompt + queue table (B-24187/88/90/91)
+S2  2 · Weigh            #v-weigh (default active)
+    Recipe rail + weigh panel + actions
+S3  3 · Confirm & print  #v-done
+    Batch summary + weighing ticket preview
+
+PERSISTENT HMI CHROME
+- Topbar: WeighingMS STATION 01 · batch crumb · operator
+- Strip: scales / scanner / printer / OrgaTEX / EN / clock
+
+PAGE HARNESS (not operator product UI)
+- View switcher, Simulate dispense/overshoot, Reset, pin toggle
+- Meeting notes outside device

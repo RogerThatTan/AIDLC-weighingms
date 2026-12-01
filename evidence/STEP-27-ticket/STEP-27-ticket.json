@@ -1,0 +1,23 @@
+{
+  "title": "FCI DYEING — WEIGHING TICKET",
+  "lines": [
+    "BATCH   B-24187",
+    "ORDER   SO-9931",
+    "MACHINE JET-04",
+    "SHADE   Teal 4C",
+    "DATE    2026-10-29T10:28:53.122Z",
+    "OPER.   R. Karim",
+    "---",
+    "COMPONENT          TGT      ACT",
+    "DYE-1180 Remazol Brill. Blue RSPL  1240  1240 g",
+    "DYE-2204 Remazol Red RB  386  386 g",
+    "DYE-4471 Remazol Yellow RGB  94  94 g",
+    "AUX-0101 Sodium Sulphate  24  24 kg",
+    "AUX-0107 Soda Ash  9.6  9.6 kg",
+    "---",
+    "ALL WITHIN TOLERANCE",
+    "---",
+    "B-24187"
+  ],
+  "barcode": "B-24187"
+}

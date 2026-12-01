@@ -1,0 +1,67 @@
+## Project State Analysis
+
+### Summary
+- **Phase**: Pre-Inception (bootstrap done; AI-DLC memory bank empty)
+- **Active Intent / Unit / Bolt**: None
+
+### Evidence
+| Check | Result |
+|--------|--------|
+| `memory-bank/` | Missing |
+| `memory-bank/standards/` | Missing → project not initialized |
+| Intents / Units / Stories / Bolts | 0 |
+
+---
+
+### 1. What source material is available?
+
+| Source | Role |
+|--------|------|
+| `docs/brief.md` | Product/BRD draft (v1.1) for WeighingMS — assisted dyestuff weighing station for FCI, integrated with OrgaTEX. Covers objectives, scope, process, FRs, data model, integrations, NFRs, assumptions A-01…A-15, acceptance criteria. States nothing is FCI-confirmed. |
+| `docs/customize-weighing-station.html` | Operator HMI mockup (queue → weigh → confirm & print). Defines the target functional UX. |
+
+Also present (lab only, not AI-DLC artifacts): `workbook.md`, root copies of the docs, `.specsmd/` install, evidence for earlier steps.
+
+Those docs are **inputs**. Phase is judged from `memory-bank/`, which does not exist yet.
+
+---
+
+### 2. What phase of AI-DLC should we be in?
+
+**Pre-Inception.**
+
+```text
+Bootstrap ──► Inception ──► Construction ──► Operations
+   [YOU]         ○              ○               ○
+```
+
+No intents → analyze-context rule: Pre-Inception → create first intent (after init).
+
+---
+
+### 3. What artifact should be created next?
+
+1. **Immediate gate**: `project-init` → `memory-bank/project.yaml` + standards (at least **tech-stack**), since standards do not exist yet.
+2. **First Inception artifact**: **Intent** under `memory-bank/intents/` (workbook STEP 6).
+
+No next artifact was created in this turn.
+
+---
+
+### 4. What information is still unknown?
+
+- **FCI confirmation**: BRD is draft; “nothing confirmed by FCI.”
+- **41 open brief questions**, carried as assumptions **A-01…A-15** (severe/high: A-01 OrgaTEX API, A-02 consumption write-back, A-05 continuous scale stream, A-08 surplus compensation meaning, A-13 as-is process).
+- **Real external contracts**: OrgaTEX, scale, scanner, printer — not available; lab must use **Dummy APIs** (contracts not invented as “real”).
+- **Referenced but missing sources**: `addendum.md`, `weighing-flow-diagrams.md`.
+- **Tech / project standards**: not chosen (stack, coding standards, architecture).
+- **Baselines / volume / env ratings**: placeholders (A-14, A-15).
+
+---
+
+### Status integrity
+N/A — no memory-bank artifacts.
+
+---
+
+Does this match your understanding? When you want to proceed, say **project-init** (creates standards) or go to `/specsmd-inception-agent` for the Intent after init.

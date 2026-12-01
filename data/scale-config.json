@@ -1,0 +1,21 @@
+{
+  "precisionMaxKg": 3,
+  "scales": [
+    {
+      "id": "precision",
+      "label": "3 kg precision",
+      "class": "precision",
+      "capacityKg": 3,
+      "displayUnit": "g",
+      "status": "READY"
+    },
+    {
+      "id": "floor",
+      "label": "32 kg floor",
+      "class": "floor",
+      "capacityKg": 32,
+      "displayUnit": "kg",
+      "status": "READY"
+    }
+  ]
+}

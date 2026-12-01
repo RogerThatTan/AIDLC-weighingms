@@ -1,0 +1,11 @@
+﻿STEP-24-overshoot-test.png
+Option B verified in automated suite
+
+overweight -> confirmEnabled=false
+compensationEnabled=false + DISABLED message
+tare mid-weight -> TARE_BLOCKED_NOT_EMPTY
+quit -> component unconfirmed / no record
+no remaining-target recalculation
+
+Source: sessions.api.test.ts + policies.test.ts
+Date: 2026-10-29 16:17:28

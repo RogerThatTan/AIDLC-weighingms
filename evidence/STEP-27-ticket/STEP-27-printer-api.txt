@@ -1,0 +1,5 @@
+﻿STEP-27-printer-api.png
+POST /api/sessions/:id/print → ticketId + preview
+Blocked until write-back succeeded (WRITEBACK_REQUIRED)
+JSON: STEP-27-printer-api.json
+Date: 2026-10-29 16:40:38

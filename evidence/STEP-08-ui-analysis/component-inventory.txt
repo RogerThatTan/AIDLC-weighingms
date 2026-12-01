@@ -1,0 +1,11 @@
+﻿STEP-08 component-inventory.png
+Source: docs/customize-weighing-station.html
+
+S1: scan-prompt, table.q, status tags (.tag / .tag.now)
+S2: aside.rail, .comp[data-state], weigh-head (#w-name,#w-meta),
+    scale-badge (#w-scale), readout (#w-now,#w-left,#w-target),
+    progress (#bar,#fill,#band,#tline), #status, #surplus,
+    keys #btn-ok #btn-retare #btn-quit #btn-override
+S3: .done-msg .summary, Print/Next batch, .ticket + barcode
+Chrome: .topbar, .strip
+Harness: .seg, #sim-ok, #sim-over, #sim-reset, #pin-toggle, .pin

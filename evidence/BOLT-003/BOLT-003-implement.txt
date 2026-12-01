@@ -1,0 +1,25 @@
+﻿BOLT-003-implement.png — Implement checkpoint
+
+Bolt: 003-station-peripherals (Simple)
+Stage: Implement — DONE (Test NOT started)
+
+NOTES APPLIED
+  1. training-status READY/FAULT/UNAVAILABLE (scanner+printer)
+  2. verify kind=batch|material (FR-02 + FR-04)
+  3. POST /api/tickets validates (400); returns
+     ticketId, printStatus, preview
+  4. data/tickets.json gitignored
+
+SMOKE
+  material match 200 / mismatch 409
+  batch match 200
+  ticket fixture → printed + preview
+  incomplete ticket → 400
+  printer/scanner down → 503 + status reflects
+
+Prior suite still 27/27 (OrgaTEX+scale)
+
+Artifact: implementation-walkthrough.md
+Reply APPROVE IMPLEMENT to proceed to Test.
+
+Date: 2026-10-29 15:53:05

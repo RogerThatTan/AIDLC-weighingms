@@ -1,0 +1,4 @@
+﻿STEP-28-ui-validation/overview.png
+Compare docs/customize-weighing-station.html vs localhost:5173
+See README.md checklist in this folder
+Date: 2026-10-29 16:40:38

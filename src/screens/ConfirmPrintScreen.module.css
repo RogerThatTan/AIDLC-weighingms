@@ -1,0 +1,166 @@
+.done {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 1rem;
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.h {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border: 1px solid var(--hmi-line);
+  background: var(--hmi-panel);
+  padding: 0.7rem 0.85rem;
+  border-radius: 3px;
+}
+
+.r {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.k {
+  color: var(--hmi-muted);
+}
+
+.v {
+  font-family: var(--mono);
+}
+
+.vGood {
+  font-family: var(--mono);
+  color: var(--ok);
+  font-weight: 650;
+}
+
+.vBad {
+  font-family: var(--mono);
+  color: var(--over);
+  font-weight: 650;
+}
+
+.lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.lines th,
+.lines td {
+  border-bottom: 1px solid var(--hmi-line);
+  padding: 0.4rem 0.35rem;
+  text-align: left;
+}
+
+.lines th {
+  color: var(--hmi-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.band {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--hmi-dim);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ok,
+.key {
+  border-radius: 3px;
+  padding: 0.65rem 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  border: 1px solid var(--hmi-line);
+}
+
+.ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #0a120e;
+}
+
+.ok:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.key {
+  background: var(--hmi-panel-2);
+  color: var(--hmi-ink);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--hmi-muted);
+}
+
+.ticketPane {
+  display: flex;
+  justify-content: center;
+}
+
+.ticket {
+  width: 100%;
+  max-width: 280px;
+  background: #f4f1ea;
+  color: #1a1a1a;
+  padding: 0.9rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ticketTitle {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ticketLine {
+  white-space: pre-wrap;
+}
+
+.ticketEmpty {
+  color: #666;
+}
+
+.error {
+  grid-column: 1 / -1;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--over);
+  background: color-mix(in srgb, var(--over) 14%, transparent);
+  border-radius: 3px;
+  color: var(--hmi-ink);
+}
+
+@media (max-width: 900px) {
+  .done {
+    grid-template-columns: 1fr;
+  }
+}

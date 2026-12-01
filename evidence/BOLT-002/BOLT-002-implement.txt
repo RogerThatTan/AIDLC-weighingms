@@ -1,0 +1,22 @@
+﻿BOLT-002-implement.png — Implement checkpoint
+
+Bolt: 002-scale-integration (Simple)
+Stage: Implement — DONE (Test NOT started)
+Workbook: STEP 16
+
+DELIVERED
+  data/scale-config.json (precisionMaxKg=3)
+  ScaleAdapter + DummyScaleAdapter
+  selectScale (g/kg, exact 3kg → precision)
+  Routes: list/status/weight/tare/select/simulator
+  Wired in server/app.ts
+
+SMOKE
+  94g → precision | 24kg → floor | 3kg → precision
+  within → net 94g | over → >max | tare → 0
+  unknown scale → 404
+
+Artifact: implementation-walkthrough.md
+Reply APPROVE IMPLEMENT to proceed to Test.
+
+Date: 2026-10-29 15:44:08

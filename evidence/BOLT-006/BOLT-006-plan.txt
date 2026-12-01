@@ -1,0 +1,20 @@
+﻿BOLT-005 COMPLETE + BOLT-006 Plan
+
+005 APPROVE TESTS — 63/63 — COMPLETE
+Enables 006-weighingms-ui (Simple)
+
+006 Plan checkpoint (docs only)
+Stories: S1 select · S2 weigh · rail/scale
+         S3 confirm&print · no hard-code
+Workbook: STEP 19-21, 26-28 UI
+Stack: React/Vite/Zustand/CSS Modules
+APIs: sessions complete/print + batches/scales
+Default: editable operator; DEV simulator only
+
+Artifact: implementation-plan.md
+Evidence: BOLT-006-plan.png
+
+Reply APPROVE PLAN to proceed to Implement.
+Do NOT implement until approved.
+
+Date: 2026-10-29 16:34:20

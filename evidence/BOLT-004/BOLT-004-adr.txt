@@ -1,0 +1,23 @@
+﻿BOLT-004-adr.png — ADR checkpoint
+
+Bolt: 004-weighing-station (DDD)
+Stage: ADR — artifacts ready (Implement NOT started)
+
+DESIGN AMENDMENTS RECORDED
+  1. TareGuard: near-zero only (else clear reject)
+  2. Session snapshot REQUIRED (data/sessions.json)
+  3. Operator on start + every WeighingRecord;
+     progress completed/current/outstanding on API
+
+ADRs (accepted)
+  ADR-001  Overshoot Option B
+  ADR-002  TareGuard near-zero
+  ADR-003  Hexagonal ports
+  ADR-004  JSON records + required session snapshot
+
+Index: memory-bank/standards/decision-index.md
+.gitignore: weighing-records.json, sessions.json
+
+Reply APPROVE ADR to proceed to Implement.
+
+Date: 2026-10-29 16:11:29

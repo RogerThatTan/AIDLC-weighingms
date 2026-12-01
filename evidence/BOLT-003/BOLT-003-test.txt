@@ -1,0 +1,24 @@
+﻿BOLT-003-test.png — Test checkpoint
+
+Bolt: 003-station-peripherals
+Stage: Test — suite complete, awaiting approval
+
+COMMAND: npm test
+RESULT:  39/39 passed (~1.4s)
+  - batches.api.test.ts      8
+  - selectScale.test.ts      8
+  - scales.api.test.ts      11
+  - scanner.api.test.ts      6
+  - tickets.api.test.ts      6
+
+COVERED
+  material + batch verify / mismatch
+  ticket fixture → id + printStatus + preview
+  incomplete → 400
+  scanner/printer FR-20 training-status
+  no OrgaTEX/scale imports in peripherals
+
+Artifact: test-walkthrough.md
+Reply APPROVE TESTS to complete this bolt.
+
+Date: 2026-10-29 15:55:17

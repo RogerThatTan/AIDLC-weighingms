@@ -1,0 +1,27 @@
+﻿BOLT-005-adr.png — ADR checkpoint
+
+Bolt: 005-weighing-station (DDD)
+Design: APPROVED → ADR stage (docs only)
+
+ADRs proposed:
+ ADR-001 Ordering A
+   complete → write-back → print
+   WB pending/failed → no print; retry WB
+   print failed after WB ok → retry print only
+ ADR-002 Idempotent retries
+   session idempotencyKey + flags
+   never duplicate consumption
+ ADR-003 Completed summary persistence
+   from WeighingRecords; survives refresh
+   FR-21 / FR-22
+
+Artifacts:
+  adr-001-ordering-a-writeback-print.md
+  adr-002-idempotent-retries.md
+  adr-003-completed-summary-persistence.md
+  evidence/BOLT-005/BOLT-005-adr.png
+
+Reply APPROVE ADR to proceed to Implement.
+Do NOT implement until approved.
+
+Date: 2026-10-29 16:25:12

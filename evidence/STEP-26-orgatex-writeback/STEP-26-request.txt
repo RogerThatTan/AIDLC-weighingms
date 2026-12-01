@@ -1,0 +1,4 @@
+﻿STEP-26-request.png
+POST /api/sessions/:sessionId/complete
+(see also STEP-26-request.json from bolt 005 smoke)
+Date: 2026-10-29 16:40:38

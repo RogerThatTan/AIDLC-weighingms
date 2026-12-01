@@ -1,0 +1,17 @@
+﻿STEP-13-bolt-list.png — WeighingMS Bolts
+
+Bolt ID                     Unit                      Type     Status   Deps
+001-orgatex-integration     001-orgatex-integration   Simple   planned  none
+  Desc: Scaffolding + Dummy OrgaTEX APIs/adapter
+002-scale-integration       002-scale-integration     Simple   planned  scaffold via 001*
+003-station-peripherals     003-station-peripherals   Simple   planned  scaffold via 001*
+004-weighing-station        004-weighing-station      DDD      planned  001,002,003
+005-weighing-station        004-weighing-station      DDD      planned  004
+006-weighingms-ui           005-weighingms-ui         Simple   planned  005
+
+*002/003 feature-parallel after 001 scaffold exists
+
+NEXT EXECUTABLE BOLT: 001-orgatex-integration
+(no requires_bolts; owns project scaffolding)
+
+Construction not started. Date: 2026-10-29 15:07:34

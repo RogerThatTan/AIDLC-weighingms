@@ -1,0 +1,5 @@
+﻿STEP-25-confirmation.png
+Confirm within_range → POST .../confirm
+Record includes weighingResult + operator
+See STEP-25-transaction.json for field list
+Date: 2026-10-29 16:40:38

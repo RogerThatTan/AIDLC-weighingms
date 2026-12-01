@@ -1,0 +1,50 @@
+## Project State Analysis
+
+### Summary
+- **Phase**: Pre-Inception (Bootstrap complete; AI-DLC **not initialized**)
+- **Active Intent**: None
+- **Active Unit**: None
+- **Active Bolt**: None
+
+### Evidence
+| Check | Result |
+|--------|--------|
+| `memory-bank/` | **Missing** |
+| `memory-bank/standards/` | **Missing** → project not initialized |
+| Intents | 0 |
+| Units / Stories / Bolts | 0 |
+| Operations artifacts | 0 |
+
+**Outside the memory bank (lab bootstrap only):**
+- Product sources: `docs/brief.md`, `docs/customize-weighing-station.html`
+- Lab workbook + evidence for **STEP 0–2** (git repo, sources, specs.md install)
+- specs.md AI-DLC installed (v0.1.74, Cursor) under `.specsmd/`
+
+Those product docs are **inputs**, not AI-DLC lifecycle artifacts. The Master Agent judges phase from `memory-bank/`, which does not exist yet.
+
+### Status Integrity
+N/A — no memory-bank artifacts to validate.
+
+### Where you are in AI-DLC
+
+```text
+Bootstrap ──► Inception ──► Construction ──► Operations
+   [YOU]         ○              ○               ○
+```
+
+| Lifecycle gate | Status |
+|----------------|--------|
+| Install specs.md / agents | Done |
+| `project-init` (standards + `memory-bank/`) | **Not started** |
+| Inception (intent → requirements → units → stories → bolts) | Blocked until init |
+| Construction | Not started |
+| Operations | Not started |
+
+In workbook terms: **PART A done through STEP 2**; this request is **STEP 5**. Next lab work is still ahead of **STEP 6** (first intent).
+
+### Suggested next step
+When you are ready to create artifacts: run **project-init** via Master Agent so `memory-bank/` and standards exist, then move to **Inception** (`/specsmd-inception-agent`) for the WeighingMS intent.
+
+No project files were created or modified.
+
+Does this match your understanding? If you want to continue, say whether to run **project-init** next (that *will* create artifacts).

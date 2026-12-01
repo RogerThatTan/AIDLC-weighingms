@@ -1,0 +1,6 @@
+﻿STEP-26-response.png
+Response includes writeBackStatus=succeeded,
+orgatexConfirmed=true, message Written to OrgaTEX CONFIRMED,
+summary lines, consumptionId
+JSON: STEP-26-response.json
+Date: 2026-10-29 16:40:38

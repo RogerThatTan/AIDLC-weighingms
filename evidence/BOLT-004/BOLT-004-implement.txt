@@ -1,0 +1,29 @@
+﻿BOLT-004-implement.png — Implement checkpoint
+
+Bolt: 004-weighing-station (DDD)
+Stage: Implement — DONE (Test NOT started)
+
+DELIVERED
+  Domain policies + WeighingSession
+  Ports + Dummy adapters + JSON stores
+  WeighingService use-cases
+  /api/sessions* routes
+
+RULES LIVE
+  Option B compensationEnabled=false
+  TareGuard near-zero only (409)
+  Operator on session + WeighingRecord
+  Progress completed/current/outstanding
+  Session snapshot required (sessions.json)
+
+SMOKE
+  start B-24187 / R. Karim -> 201
+  within -> confirm advances to Red
+  tare mid-weight -> TARE_BLOCKED_NOT_EMPTY
+  overweight -> confirm false + disabled msg
+  Prior suite still 39/39
+
+Artifact: implementation-walkthrough.md
+Reply APPROVE IMPLEMENT to proceed to Test.
+
+Date: 2026-10-29 16:15:08

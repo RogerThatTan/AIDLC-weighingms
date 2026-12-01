@@ -1,0 +1,18 @@
+﻿BOLT-003-complete.png
+
+Bolt: 003-station-peripherals
+Status: COMPLETED
+Stages: Plan -> Implement -> Test (all approved)
+Tests: 39/39
+
+Dummy Integration Layer progress (STEP 16):
+  001-orgatex-integration     COMPLETE
+  002-scale-integration       COMPLETE
+  003-station-peripherals     COMPLETE
+
+Remaining bolts:
+  004-weighing-station
+  005-weighing-station
+  006-weighingms-ui
+
+Date: 2026-10-29 15:55:54

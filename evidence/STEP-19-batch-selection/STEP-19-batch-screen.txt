@@ -1,0 +1,6 @@
+﻿STEP-19-batch-screen.png
+S1 Select batch — API queue (GET /api/batches)
+Operator field required; Start weighing → POST /api/sessions
+No hard-coded batches[] in UI source (NFR-05 guard test)
+UI: src/screens/SelectBatchScreen.tsx
+Date: 2026-10-29 16:40:38

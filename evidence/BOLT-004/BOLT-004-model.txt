@@ -1,0 +1,36 @@
+﻿BOLT-004-model.png — DDD Model checkpoint
+
+Bolt: 004-weighing-station (DDD)
+Workbook: STEPS 22-25
+Stage: Model — NOT implementing
+
+STATUS: in-progress / current_stage=model
+Stories: 001-006 (007-009 deferred to bolt 005)
+
+1. DOMAIN
+   Aggregate: WeighingSession
+   Entities: RecipeComponentLine, WeighingRecord
+   VOs: MassQuantity, ToleranceBand, ResultState,
+        ProgressState, ScaleSelectionHint, OperatorIdentity
+   Policies: Tolerance, Confirm, Progression, Overshoot(pending)
+
+2. REQS / STORIES
+   FR-02/05/06/08/10-15/19/22 + stories 001-006
+   STEP 22 tolerance | 23 progression | 24 overshoot | 25 confirm
+
+3. PORTS (interfaces only)
+   OrgaTexPort, ScalePort, optional ScannerPort
+   Printer/Consumption -> bolt 005
+
+4. TESTS (planned)
+   Table 93.4-94.6; progression lock; persist/reload;
+   overweight confirm=false; port integration
+
+STEP 24 — CHOOSE (do not auto-pick)
+  A) Block + Re-tare/Quit; surplus display OK; no recalc
+  B) Same as A + explicit "compensation disabled" panel
+  C) Training-only manual compensation demo (opt-in)
+
+Reply: APPROVE MODEL + A|B|C (or custom rule)
+
+Date: 2026-10-29 16:05:30

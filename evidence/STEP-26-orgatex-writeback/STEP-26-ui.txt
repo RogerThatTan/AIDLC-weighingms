@@ -1,0 +1,5 @@
+﻿STEP-26-ui.png
+S3 shows Written to OrgaTEX CONFIRMED when orgatexConfirmed
+Ordering A: Complete batch write-back before Print enabled
+Retry write-back on failure; no false success
+Date: 2026-10-29 16:40:38

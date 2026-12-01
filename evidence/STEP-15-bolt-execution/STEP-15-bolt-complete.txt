@@ -1,0 +1,24 @@
+﻿STEP-15-bolt-complete.png
+
+Bolt: 001-orgatex-integration
+Status: COMPLETED
+Stages: Plan -> Implement -> Test (all approved)
+
+Stories done:
+  001-list-batch-queue
+  002-get-batch-and-recipe
+  003-post-consumption-writeback
+
+Tests: 8/8 passed (npm test)
+
+Remaining bolts (planned):
+  002-scale-integration
+  003-station-peripherals
+  004-weighing-station
+  005-weighing-station (domain follow-on)
+  006-weighingms-ui
+
+Next workbook: STEP 16+ (Dummy integration layer continues
+via remaining bolts / seed & API evidence)
+
+Date: 2026-10-29 15:25:53

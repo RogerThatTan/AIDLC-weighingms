@@ -1,0 +1,64 @@
+{
+  "records": [
+    {
+      "batchId": "B-24187",
+      "operator": "R. Karim",
+      "completedAt": "2026-10-29T10:28:53.122Z",
+      "idempotencyKey": "ae5b51a7-bea6-4b6c-b4a4-49de95287156",
+      "components": [
+        {
+          "componentId": "DYE-4471-B",
+          "code": "DYE-1180",
+          "name": "Remazol Brill. Blue RSPL",
+          "actualWeight": 1240,
+          "unit": "g",
+          "lot": "2026-0341",
+          "container": "C-09",
+          "weighingResult": "within_range"
+        },
+        {
+          "componentId": "DYE-2204-R",
+          "code": "DYE-2204",
+          "name": "Remazol Red RB",
+          "actualWeight": 386,
+          "unit": "g",
+          "lot": "2026-0298",
+          "container": "C-11",
+          "weighingResult": "within_range"
+        },
+        {
+          "componentId": "DYE-4471-Y",
+          "code": "DYE-4471",
+          "name": "Remazol Yellow RGB",
+          "actualWeight": 94,
+          "unit": "g",
+          "lot": "2026-0387",
+          "container": "C-12",
+          "weighingResult": "within_range"
+        },
+        {
+          "componentId": "AUX-0101",
+          "code": "AUX-0101",
+          "name": "Sodium Sulphate",
+          "actualWeight": 24,
+          "unit": "kg",
+          "lot": "2026-0112",
+          "container": "D-03",
+          "weighingResult": "within_range"
+        },
+        {
+          "componentId": "AUX-0107",
+          "code": "AUX-0107",
+          "name": "Soda Ash",
+          "actualWeight": 9.6,
+          "unit": "kg",
+          "lot": "2026-0155",
+          "container": "D-05",
+          "weighingResult": "within_range"
+        }
+      ],
+      "id": "11f0c6d6-1585-4f04-b414-f072e212da50",
+      "writtenAt": "2026-10-29T10:28:53.123Z"
+    }
+  ]
+}

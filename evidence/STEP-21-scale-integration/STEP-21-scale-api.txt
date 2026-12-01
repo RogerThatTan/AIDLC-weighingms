@@ -1,0 +1,6 @@
+﻿STEP-21-scale-api.png
+Scale APIs used by UI:
+  POST /api/sessions/:id/select-scale
+  GET  /api/sessions/:id/evaluation (reads scale weight)
+  POST /api/scales/:id/simulator (DEV lab only)
+Date: 2026-10-29 16:40:38
